@@ -75,9 +75,9 @@ import { storeToRefs } from "pinia";
 import { onBeforeUnmount, ref } from "vue";
 import { useAppToast } from "@/composables/useAppToast";
 import { useRouter } from "vue-router";
-import type { SearchedCustomer } from "@/models/searched_customer_model";
 import { useConfirmDelete } from "@/composables/useConfirmDelete";
 import type { DropdownMenuItem } from "@nuxt/ui";
+import type { SearchedCustomer } from "@/models/customer_model";
 
 const { toastSuccess, toastError } = useAppToast();
 const customerStore = useCustomerStore();

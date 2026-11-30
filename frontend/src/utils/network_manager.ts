@@ -5,16 +5,21 @@ export const instance = axios.create({
   baseURL: import.meta.env.VITE_NETWORK_BASE_URL ?? "http://localhost:3000/api",
 });
 
-// instance.interceptors.request.use((config) => {
-//   const token = sessionStorage.getItem("token");
-//   if (token) config.headers.Authorization = `Bearer ${token}`;
-//   return config;
-// });
+instance.interceptors.request.use((config) => {
+  const token = sessionStorage.getItem("token");
+  if (token) config.headers.Authorization = `Bearer ${token}`;
+  return config;
+});
 
-// instance.interceptors.response.use(
-//   (res) => res,
-//   (error) => {
-//     if (error.response?.status === 401) window.location.hash = "#/login";
-//     return Promise.reject(error);
-//   },
-// );
+instance.interceptors.response.use(
+  (res) => res,
+  async (error) => {
+    const isLoginRequest = error.config?.url?.includes("/auth/login");
+    if (error.response?.status === 401 && !isLoginRequest) {
+      const { useAuthStore } = await import("@/stores/auth");
+      useAuthStore().logout();
+      window.location.hash = "#/login";
+    }
+    return Promise.reject(error);
+  },
+);

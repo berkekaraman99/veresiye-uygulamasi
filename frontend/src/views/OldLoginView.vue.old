@@ -1,0 +1,84 @@
+<template>
+  <div class="grid grid-cols-12">
+    <div
+      class="col-span-12 sm:col-start-2 sm:col-span-10 md:col-span-8 md:col-start-3 lg:col-start-4 lg:col-span-6"
+    >
+      <div class="flex items-center justify-center">
+        <PageHeader heading-text="Kullanıcı Girişi" />
+      </div>
+
+      <div
+        class="bg-slate-100 border-2 border-slate-200 dark:bg-slate-800 dark:border-slate-700 p-6 rounded-xl"
+      >
+        <UForm
+          :schema="schema"
+          :state="state"
+          @submit="submit"
+          class="space-y-6 mx-4"
+        >
+          <UFormField>
+            <UInput
+              class="w-full"
+              color="neutral"
+              :ui="{ base: 'h-12 text-lg' }"
+              placeholder="Şifre"
+              v-model="state.password"
+              type="password"
+            />
+
+            <div class="flex items-center justify-center mt-4">
+              <UButton
+                class="px-4 py-3 font-bold gradient-button"
+                color="neutral"
+                variant="soft"
+                :disabled="loading"
+                type="submit"
+                :loading="loading"
+              >
+                Giriş Yap
+              </UButton>
+            </div>
+          </UFormField>
+        </UForm>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { useAuthStore } from "@/stores/auth";
+import { getErrorMessage } from "@/utils/error";
+import { ref } from "vue";
+import { useAppToast } from "@/composables/useAppToast";
+import { useRouter } from "vue-router";
+import { object, string } from "yup";
+
+const router = useRouter();
+const auth = useAuthStore();
+const { toastError } = useAppToast();
+
+const schema = object({
+  password: string().required("Şifre gereklidir."),
+});
+
+const initialState = {
+  password: undefined,
+};
+
+const state = ref({ ...initialState });
+const loading = ref(false);
+
+const submit = async () => {
+  try {
+    loading.value = true;
+    await auth.login(state.value?.password ?? "");
+    router.push("/");
+  } catch (e) {
+    toastError({ title: getErrorMessage(e, "Giriş yapılamadı") });
+  } finally {
+    loading.value = false;
+  }
+};
+</script>
+
+<style scoped></style>

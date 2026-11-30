@@ -146,8 +146,8 @@ import { useCustomerStore } from "@/stores/customer";
 import { useAppToast } from "@/composables/useAppToast";
 import { object, string, number } from "yup";
 import { watchDebounced } from "@vueuse/core";
-import { type SearchedCustomer } from "@/models/searched_customer_model";
 import { getErrorMessage } from "@/utils/error";
+import type { SearchedCustomer } from "@/models/customer_model";
 
 interface Props {
   receipt_type?: number;

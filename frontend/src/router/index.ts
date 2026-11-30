@@ -1,3 +1,4 @@
+import { useAuthStore } from "@/stores/auth";
 import {
   createRouter,
   createWebHashHistory,
@@ -9,6 +10,11 @@ const routes = [
     path: "/",
     name: "home",
     component: () => import("@/views/HomeView.vue"),
+  },
+  {
+    path: "/login",
+    name: "login",
+    component: () => import("@/views/LoginView.vue"),
   },
   {
     path: "/dashboard",
@@ -76,6 +82,12 @@ const routes = [
 const router = createRouter({
   history: createWebHashHistory(import.meta.env.BASE_URL),
   routes: routes,
+});
+
+router.beforeEach((to) => {
+  const auth = useAuthStore();
+  if (to.name !== "login" && !auth.isLoggedIn) return { name: "login" };
+  if (to.name === "login" && auth.isLoggedIn) return "/";
 });
 
 export default router;

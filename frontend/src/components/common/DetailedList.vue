@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import type { Customers } from "@/models/customers_model";
 import { useRouter } from "vue-router";
 import { useSortedRows } from "@/composables/useSortedRows";
 import { toRef } from "vue";
 import type { DropdownMenuItem } from "@nuxt/ui";
+import type { Customers } from "@/models/customer_model";
 
 const props = defineProps({
   detailedCustomers: {

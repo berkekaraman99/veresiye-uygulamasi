@@ -1,37 +1,49 @@
 import express, { Express } from "express";
-import dotenv from "dotenv";
 import cors, { CorsOptions } from "cors";
 
 // ROUTES
 import RootRoutes from "./routes/index";
-import { initializeDatabase } from "./config/mariadb";
 import { AppError } from "./utils/app_error";
 import { errorHandler } from "./middleware/error_handler";
 
-dotenv.config();
-const PORT = process.env.PORT;
-const corsOptions: CorsOptions = {
-  origin: [process.env.CORS_ORIGINS ?? "http://localhost:5173"],
-  methods: "GET, POST, PUT, PATCH, DELETE",
-  allowedHeaders: "Content-Type,Authorization",
-  optionsSuccessStatus: 200,
-};
+export const createApp = (opts: { staticDir?: string } = {}): Express => {
+  const app = express();
 
-const app: Express = express();
+  // Port rastgele olabileceği için sadece "host adı" kontrol edilir (port yok sayılır).
+  // ALLOWED_HOSTS içinde port yazıyorsa da (localhost:3000) çalışır.
+  const allowedHostnames = new Set(
+    (process.env.ALLOWED_HOSTS ?? "localhost,127.0.0.1,[::1]")
+      .split(",")
+      .map((h) => h.trim().replace(/:\d+$/, ""))
+      .filter(Boolean),
+  );
 
-app.use(cors(corsOptions));
-app.use(express.json());
-app.use(express.urlencoded({ extended: false }));
-app.use("/api", RootRoutes);
-
-app.use((req, res, next) => next(new AppError(404, "Kaynak bulunamadı")));
-app.use(errorHandler);
-
-const startServer = async () => {
-  await initializeDatabase();
-  app.listen(PORT, () => {
-    console.log(`[server]: Server is running on port `, PORT);
+  // DNS rebinding koruması. Route'lardan ÖNCE olmalı, yoksa hiçbir şeyi korumaz.
+  app.use((req, res, next) => {
+    const hostname = (req.headers.host ?? "").replace(/:\d+$/, "");
+    if (allowedHostnames.has(hostname)) next();
+    else res.status(403).end();
   });
-};
 
-startServer();
+  const corsOptions: CorsOptions = {
+    origin: (process.env.CORS_ORIGINS ?? "http://localhost:5173")
+      .split(",")
+      .map((o) => o.trim()),
+    methods: "GET, POST, PUT, PATCH, DELETE",
+    allowedHeaders: "Content-Type,Authorization",
+    optionsSuccessStatus: 200,
+  };
+
+  app.use(cors(corsOptions));
+  app.use(express.json());
+  app.use(express.urlencoded({ extended: false }));
+  app.use("/api", RootRoutes);
+
+  // Masaüstü sürümünde frontend de aynı sunucudan gelir (aynı origin: CORS gerekmez)
+  if (opts.staticDir) app.use(express.static(opts.staticDir));
+
+  app.use((req, res, next) => next(new AppError(404, "Kaynak bulunamadı")));
+  app.use(errorHandler);
+
+  return app;
+};

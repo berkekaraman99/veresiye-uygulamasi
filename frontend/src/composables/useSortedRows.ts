@@ -1,6 +1,8 @@
 import { computed, ref, type Ref } from "vue";
 
-export function useSortedRows<T extends Record<string, any>>(rows: Ref<T[]>) {
+export function useSortedRows<T extends Record<string, unknown>>(
+  rows: Ref<T[]>,
+) {
   const sortKey = ref<keyof T>();
   const sortDir = ref<"asc" | "desc">("asc");
 

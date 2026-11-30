@@ -14,8 +14,16 @@
             <RouterLink to="/" class="navbar-brand">Veresiye</RouterLink>
           </div>
         </div>
-        <div class="mx-2">
+        <div class="mx-2 space-x-2 flex">
           <DarkMode />
+          <UButton
+            v-if="isLoggedIn"
+            icon="fluent:arrow-exit-16-filled"
+            variant="subtle"
+            color="error"
+            @click="logout"
+            >Çıkış Yap</UButton
+          >
         </div>
       </div>
     </nav>
@@ -24,8 +32,25 @@
 
 <script setup lang="ts">
 import DarkMode from "@/components/shared/DarkMode.vue";
+import { useAppToast } from "@/composables/useAppToast";
+import { useAuthStore } from "@/stores/auth";
+import { getErrorMessage } from "@/utils/error";
+import { storeToRefs } from "pinia";
 
 const emit = defineEmits(["openSideNav"]);
+const { toastError } = useAppToast();
+const authStore = useAuthStore();
+const { isLoggedIn } = storeToRefs(authStore);
+
+const logout = async () => {
+  try {
+    authStore.logout();
+  } catch (e) {
+    toastError({
+      title: getErrorMessage(e, "Çıkış yapılırken bir hata oluştu."),
+    });
+  }
+};
 </script>
 
 <style scoped>

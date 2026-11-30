@@ -59,7 +59,7 @@
 </template>
 
 <script setup lang="ts">
-import type { DashboardCustomer } from "@/models/dashboard_customer_model";
+import type { DashboardCustomer } from "@/models/customer_model";
 import type { DropdownMenuItem } from "@nuxt/ui";
 import { useRouter } from "vue-router";
 

@@ -62,10 +62,10 @@
 </template>
 
 <script setup lang="ts">
-import type { DashboardReceipt } from "@/models/dashboard_receipt_model";
 import { reformatReceiptType } from "@/helpers/receipt_helper";
 import { useRouter } from "vue-router";
 import type { DropdownMenuItem } from "@nuxt/ui";
+import type { DashboardReceipt } from "@/models/receipt_model";
 
 defineProps<{ lastReceipts: Array<DashboardReceipt> }>();
 const emits = defineEmits(["askReceipt"]);

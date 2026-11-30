@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Customers } from "@/models/customers_model";
+import type { Customers } from "@/models/customer_model";
 import type { DropdownMenuItem } from "@nuxt/ui";
 import { onBeforeUnmount, onMounted, ref, useTemplateRef } from "vue";
 import { useRouter } from "vue-router";

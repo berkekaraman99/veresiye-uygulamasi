@@ -1,13 +1,15 @@
 import { ref } from "vue";
 import { defineStore } from "pinia";
 import { instance } from "@/utils/network_manager";
-import type { ICustomer } from "@/models/customer_model";
-import type { CreateCustomer } from "@/models/create_customer_model";
-import type { UpdateCustomer } from "@/models/update_customer_model";
-import type { Customers } from "@/models/customers_model";
-import type { DashboardCustomer } from "@/models/dashboard_customer_model";
-import type { SearchedCustomer } from "@/models/searched_customer_model";
-import type { CustomerReceipt } from "@/models/customer_receipt_model";
+import type {
+  CreateCustomer,
+  Customers,
+  DashboardCustomer,
+  ICustomer,
+  SearchedCustomer,
+  UpdateCustomer,
+} from "@/models/customer_model";
+import type { CustomerReceipt } from "@/models/receipt_model";
 
 export const useCustomerStore = defineStore("customer", () => {
   //STATES

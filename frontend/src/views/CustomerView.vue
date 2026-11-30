@@ -164,10 +164,10 @@ import { onMounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import { reformatReceiptType } from "@/helpers/receipt_helper";
 import { useAppToast } from "@/composables/useAppToast";
-import type { CustomerReceipt } from "@/models/customer_receipt_model";
 import { useConfirmDelete } from "@/composables/useConfirmDelete";
 import { useSortedRows } from "@/composables/useSortedRows";
 import type { DropdownMenuItem } from "@nuxt/ui";
+import type { CustomerReceipt } from "@/models/receipt_model";
 
 interface Props {
   customer_id: string;

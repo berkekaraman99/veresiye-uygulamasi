@@ -2,10 +2,12 @@ import { ref } from "vue";
 import { defineStore } from "pinia";
 import { instance } from "@/utils/network_manager";
 import type { IReport } from "@/models/report_model";
-import type { IReceipt } from "@/models/receipt_model";
-import type { CreateReceipt } from "@/models/create_receipt_model";
-import type { UpdateReceipt } from "@/models/update_receipt_model";
-import type { DashboardReceipt } from "@/models/dashboard_receipt_model";
+import type {
+  CreateReceipt,
+  DashboardReceipt,
+  IReceipt,
+  UpdateReceipt,
+} from "@/models/receipt_model";
 
 export const useReceiptStore = defineStore("receipt", () => {
   //STATES
@@ -39,7 +41,6 @@ export const useReceiptStore = defineStore("receipt", () => {
 
   const getReceiptReport = async () => {
     const res = await instance.get("/receipt/report");
-    console.log(res);
     report.value = res.data.data;
   };
 

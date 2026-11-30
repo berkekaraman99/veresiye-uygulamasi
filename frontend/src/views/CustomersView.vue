@@ -83,8 +83,7 @@ import { onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { RouterLink } from "vue-router";
 import { useAppToast } from "@/composables/useAppToast";
 
-import type { ICustomer } from "@/models/customer_model";
-import type { Customers } from "@/models/customers_model";
+import type { Customers, ICustomer } from "@/models/customer_model";
 import { useConfirmDelete } from "@/composables/useConfirmDelete";
 
 //STATES
