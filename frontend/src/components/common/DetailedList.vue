@@ -62,7 +62,7 @@ const menuItems = (customer: Customers): DropdownMenuItem[][] => [
   <div>
     <table id="customersTable" class="mt-3">
       <thead
-        class="text-xs bg-linear-to-r from-(--primary) to-(--primary) text-(--text-light) h-12"
+        class="text-xs text-white bg-linear-to-r from-(--primary) to-(--primary) h-12"
       >
         <tr>
           <th scope="col" class="px-3 py-2" @click="sortBy('customer_name')">
@@ -87,9 +87,13 @@ const menuItems = (customer: Customers): DropdownMenuItem[][] => [
       </thead>
 
       <tbody
-        class="text-sm dark:text-white bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-950"
+        class="text-sm dark:text-white bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700"
       >
-        <tr v-for="customer in sortedRows" v-bind:key="customer.customer_id">
+        <tr
+          v-for="customer in sortedRows"
+          v-bind:key="customer.customer_id"
+          class="bg-white hover:bg-zinc-100 dark:bg-zinc-800 hover:dark:bg-zinc-700"
+        >
           <td class="px-3 py-2">{{ customer.customer_name }}</td>
           <td v-if="isHaveAddress" class="px-3 py-2">
             {{ customer.customer_address }}
@@ -111,7 +115,7 @@ const menuItems = (customer: Customers): DropdownMenuItem[][] => [
               :items="menuItems(customer)"
               :ui="{
                 content:
-                  'w-48 bg-slate-50/50 dark:bg-slate-950/50 backdrop-blur-md',
+                  'w-48 bg-zinc-50/50 dark:bg-zinc-950/50 backdrop-blur-md',
               }"
             >
               <UButton

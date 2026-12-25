@@ -1,6 +1,6 @@
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
-import rateLimit from "express-rate-limit";
+import { rateLimit } from "express-rate-limit";
 import { Router } from "express";
 import * as yup from "yup";
 import { asyncHandler } from "../utils/async_handler";

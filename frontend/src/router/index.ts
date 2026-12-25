@@ -3,9 +3,10 @@ import {
   createRouter,
   createWebHashHistory,
   type RouteLocation,
+  type RouteRecordRaw,
 } from "vue-router";
 
-const routes = [
+const routes: RouteRecordRaw[] = [
   {
     path: "/",
     name: "home",
@@ -14,6 +15,7 @@ const routes = [
   {
     path: "/login",
     name: "login",
+    meta: { layout: "blank" as const },
     component: () => import("@/views/LoginView.vue"),
   },
   {

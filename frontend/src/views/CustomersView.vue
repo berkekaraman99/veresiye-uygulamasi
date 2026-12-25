@@ -8,7 +8,7 @@
           <h3
             :class="[
               isCompactMode
-                ? 'bg-white shadow dark:bg-slate-900 font-bold'
+                ? 'bg-white shadow dark:bg-zinc-800 font-bold'
                 : null,
             ]"
             class="px-2 py-2 me-1 text-sm rounded-lg cursor-pointer ease-in-out transition-all duration-200"
@@ -19,7 +19,7 @@
           <h3
             :class="[
               !isCompactMode
-                ? 'bg-white shadow dark:bg-slate-900 font-bold'
+                ? 'bg-white shadow dark:bg-zinc-800 font-bold'
                 : null,
             ]"
             class="px-2 py-2 ms-1 text-sm rounded-lg cursor-pointer ease-in-out transition-all duration-200"
@@ -182,6 +182,6 @@ onBeforeUnmount(() => {
 }
 
 .customers-toggle {
-  @apply flex items-center bg-white dark:bg-slate-900 rounded-xl px-2 py-2;
+  @apply flex items-center border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 rounded-xl px-2 py-2;
 }
 </style>

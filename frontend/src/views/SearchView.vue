@@ -14,7 +14,7 @@
           size="xl"
           icon="fluent:search-24-filled"
           class="w-full"
-          :ui="{ base: 'py-4 rounded-lg' }"
+          :ui="{ base: 'py-4 rounded-full bg-slate-50 dark:bg-slate-800' }"
           v-model="searchQuery"
           @input="searchCustomer()"
         />
@@ -31,31 +31,11 @@
 
       <TransitionGroup appear name="searchItem">
         <div
-          class="relative flex items-center justify-between border border-slate-200 dark:border-slate-950 dark:text-white bg-white dark:bg-slate-900 my-2 p-4 shadow-md rounded-lg col-span-12 md:col-start-3 md:col-span-8"
+          class="flex items-center justify-between border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 hover:scale-105 transition my-2 py-4 px-6 shadow rounded-full col-span-12 md:col-start-3 md:col-span-8"
           v-for="customer in searchedCustomers"
           :key="customer.customer_id"
         >
-          <div class="text-sm font-semibold">{{ customer.customer_name }}</div>
-          <UDropdownMenu
-            arrow
-            :content="{
-              align: 'end',
-              side: 'bottom',
-              sideOffset: 8,
-            }"
-            :items="menuItems(customer)"
-            :ui="{
-              content:
-                'w-48 bg-slate-50/50 dark:bg-slate-950/50 backdrop-blur-md',
-            }"
-          >
-            <UButton
-              class="gradient-button"
-              icon="fluent:chevron-down-32-filled"
-              color="neutral"
-              variant="outline"
-            />
-          </UDropdownMenu>
+          <SearchItem :customer="customer" @ask="ask" />
         </div>
       </TransitionGroup>
     </div>
@@ -74,9 +54,7 @@ import { useCustomerStore } from "@/stores/customer";
 import { storeToRefs } from "pinia";
 import { onBeforeUnmount, ref } from "vue";
 import { useAppToast } from "@/composables/useAppToast";
-import { useRouter } from "vue-router";
 import { useConfirmDelete } from "@/composables/useConfirmDelete";
-import type { DropdownMenuItem } from "@nuxt/ui";
 import type { SearchedCustomer } from "@/models/customer_model";
 
 const { toastSuccess, toastError } = useAppToast();
@@ -85,7 +63,6 @@ const { searchedCustomers } = storeToRefs(customerStore);
 const searchQuery = ref("");
 const isSearched = ref(false);
 let timer: ReturnType<typeof setTimeout> | null = null;
-const router = useRouter();
 
 const {
   open,
@@ -122,37 +99,6 @@ const searchCustomer = () => {
     }
   }, 500);
 };
-
-const menuItems = (customer: SearchedCustomer): DropdownMenuItem[][] => [
-  [
-    {
-      label: "Müşteri Bilgileri",
-      icon: "fluent:person-32-regular",
-      onSelect: () =>
-        router.push({
-          name: "customer",
-          params: { customer_id: customer.customer_id },
-        }),
-    },
-    {
-      label: "Müşteri Güncelle",
-      icon: "fluent:edit-32-filled",
-      onSelect: () =>
-        router.push({
-          name: "edit-customer",
-          params: { customer_id: customer.customer_id },
-        }),
-    },
-  ],
-  [
-    {
-      label: "Müşteriyi Sil",
-      color: "error",
-      icon: "fluent:person-subtract-24-regular",
-      onSelect: () => ask(customer),
-    },
-  ],
-];
 
 onBeforeUnmount(() => {
   customerStore.$patch({

@@ -2,6 +2,6 @@
   "workbench.editor.highlightModifiedTabs": true,
   "workbench.editor.revealIfOpen": false,
   "workbench.preferredLightColorTheme": "GitHub Light",
-  "workbench.iconTheme": "material-icon-theme",
-  "workbench.colorTheme": "GitHub Dark Default"
+  "workbench.iconTheme": "vscode-modern-color-icons",
+  "workbench.colorTheme": "Dark 2026"
 }

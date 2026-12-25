@@ -95,12 +95,12 @@ onBeforeUnmount(() => {
       <div class="font-bold">İşlemler</div>
     </div>
     <ul
-      class="bg-white dark:bg-slate-900 mb-3 rounded-b-xl h-150 overflow-y-auto"
+      class="bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 mb-3 rounded-b-xl h-150 overflow-y-auto"
     >
       <li
         v-for="customer in visibleCustomers"
         v-bind:key="customer.customer_id"
-        class="flex items-center justify-between text-sm py-2 px-4 hover:bg-slate-200 dark:hover:bg-slate-800"
+        class="flex items-center justify-between text-sm py-2 px-4 hover:bg-zinc-100 hover:dark:bg-zinc-700"
       >
         <div>
           {{ customer.customer_name }}
@@ -116,7 +116,7 @@ onBeforeUnmount(() => {
             :items="menuItems(customer)"
             :ui="{
               content:
-                'w-48 bg-slate-50/50 dark:bg-slate-950/50 backdrop-blur-md',
+                'w-48 bg-zinc-50/50 dark:bg-zinc-950/50 backdrop-blur-md',
             }"
           >
             <UButton

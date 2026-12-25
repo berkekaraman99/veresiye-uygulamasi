@@ -1,13 +1,13 @@
 <template>
   <div class="col-span-12 lg:col-span-6">
     <h3
-      class="font-semibold text-xl mb-4 inline-block bg-white dark:bg-slate-900 dark:text-white px-4 py-2 rounded-lg border-2 border-slate-200 dark:border-slate-950"
+      class="font-semibold text-xl mb-4 inline-block bg-white dark:bg-zinc-800 dark:text-white px-4 py-2 rounded-lg border-2 border-zinc-200 dark:border-zinc-700"
     >
       Yeni Müşteriler
     </h3>
     <table>
       <thead
-        class="text-xs bg-linear-to-r from-(--primary) to-(--primary) text-(--text-light) h-12"
+        class="text-xs bg-linear-to-r from-(--primary) to-(--primary) text-white h-12"
       >
         <tr>
           <th scope="col" class="px-3 py-2">Müşteri Adı</th>
@@ -18,7 +18,7 @@
       </thead>
 
       <tbody
-        class="text-sm dark:text-white bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-950"
+        class="text-sm dark:text-white bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700"
       >
         <tr
           v-for="lastCustomer in lastCustomers"
@@ -41,7 +41,7 @@
               :items="menuItems(lastCustomer)"
               :ui="{
                 content:
-                  'w-48 bg-slate-50/50 dark:bg-slate-950/50 backdrop-blur-md',
+                  'w-48 bg-zinc-50/50 dark:bg-zinc-950/50 backdrop-blur-md',
               }"
             >
               <UButton

@@ -6,7 +6,7 @@
           <page-header heading-text="Rapor Görünümü" />
         </div>
         <div
-          class="bg-white dark:bg-slate-900 rounded-lg shadow-lg p-8 border-2 border-slate-200 dark:border-slate-900"
+          class="bg-white dark:bg-zinc-800 rounded-lg shadow p-8 border-2 border-zinc-200 dark:border-zinc-700"
         >
           <UFormField class="text-center mb-4">
             <UButton
@@ -37,16 +37,14 @@
       <div class="col-span-12">
         <div class="flex justify-center">
           <h1
-            class="font-semibold text-2xl mb-6 inline-block bg-white dark:bg-slate-900 dark:text-white px-4 py-2 rounded-lg border-2 border-slate-200 dark:border-slate-950"
+            class="font-semibold text-2xl mb-6 inline-block bg-white dark:bg-zinc-800 dark:text-white px-4 py-2 rounded-lg border border-zinc-200 dark:border-zinc-700"
           >
             Rapor
           </h1>
         </div>
-        <div class="block overflow-y-auto h-150">
+        <div class="block scrollbar-none overflow-y-auto h-150">
           <table id="reportTable" class="min-w-full table-fixed">
-            <thead
-              class="text-xs bg-(--primary) text-(--text-light) sticky top-0"
-            >
+            <thead class="text-xs bg-(--primary) text-white sticky top-0">
               <tr>
                 <th
                   scope="col"
@@ -86,13 +84,13 @@
               </tr>
             </thead>
             <tbody
-              class="text-sm dark:text-white bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-950"
+              class="text-sm dark:text-white bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700"
             >
               <template
-                v-for="customer in sortedRows"
+                v-for="customer in sortedRows as Array<IReport>"
                 v-bind:key="customer['Müşteri']"
               >
-                <tr class="hover:bg-slate-100 dark:hover:bg-slate-800">
+                <tr class="hover:bg-zinc-100 dark:hover:bg-zinc-700">
                   <td class="px-4 py-3">{{ customer["Müşteri"] }}</td>
                   <td class="px-3 py-3 text-center">
                     {{ customer["Alacak"].toFixed(2) }} ₺
@@ -118,6 +116,7 @@
 
 <script setup lang="ts">
 import { useSortedRows } from "@/composables/useSortedRows";
+import type { IReport } from "@/models/report_model";
 import { useReceiptStore } from "@/stores/receipt";
 import { storeToRefs } from "pinia";
 import { ref } from "vue";

@@ -3,7 +3,7 @@
     <page-header heading-text="Dashboard" />
     <div class="grid grid-cols-12 gap-4">
       <div
-        class="bg-slate-50 dark:bg-slate-900 rounded-lg p-4 col-span-12 lg:col-span-6 min-h-60"
+        class="bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg p-4 col-span-12 lg:col-span-6 min-h-60"
       >
         <DebtReceivableChart
           v-if="debtReceivableResult"

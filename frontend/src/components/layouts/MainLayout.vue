@@ -45,7 +45,7 @@ const resize = () => {
     />
 
     <main
-      class="h-[calc(100vh-64px)] absolute right-0 px-4 top-12 transition-all duration-300 flex flex-col justify-between"
+      class="h-[calc(100vh-64px)] w-[calc(100%-76px)] absolute right-0 px-4 top-12 transition-all duration-300 flex flex-col justify-between"
       :class="{
         'w-[calc(100%-76px)]': !openSideNav && width > 640,
         'w-[calc(100%-240px)]': openSideNav,

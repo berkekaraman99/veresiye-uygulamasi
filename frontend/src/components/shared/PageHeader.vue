@@ -15,6 +15,6 @@ const props = defineProps({
 @reference "@/index.css";
 
 .page-heading {
-  @apply font-semibold text-4xl mb-8 inline-block bg-white dark:bg-slate-900 dark:text-white px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-950;
+  @apply font-semibold text-4xl mb-8 text-center inline-block bg-zinc-50 dark:bg-zinc-800  px-4 py-2 rounded-lg border border-zinc-200 dark:border-zinc-700;
 }
 </style>

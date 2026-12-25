@@ -7,7 +7,7 @@
             <page-header heading-text="Fatura Bilgileri" />
           </div>
           <div
-            class="p-4 relative bg-white dark:bg-slate-900 dark:text-white border-2 border-slate-200 dark:border-slate-950 rounded-lg shadow-lg"
+            class="p-4 relative bg-white dark:bg-zinc-800 dark:text-white border-2 border-zinc-200 dark:border-zinc-700 rounded-lg shadow"
           >
             <table>
               <tbody>

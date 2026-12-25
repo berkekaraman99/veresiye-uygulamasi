@@ -8,7 +8,7 @@
       </div>
       <div class="relative">
         <div
-          class="bg-white dark:bg-slate-900 dark:text-white rounded-3xl shadow-lg px-4 py-8 border-2 border-slate-200 dark:border-slate-950"
+          class="bg-white dark:bg-zinc-800 dark:text-white rounded-3xl shadow-lg px-4 py-8 border-2 border-zinc-200 dark:border-zinc-700"
         >
           <UForm
             :schema="schema"
@@ -102,7 +102,7 @@
           v-if="customer"
           id="customer-popup"
           :class="[isPopupHidden ? 'p-2' : 'p-6']"
-          class="bg-white dark:bg-slate-900 my-4 dark:text-white rounded-lg shadow-lg border-2 border-slate-200 dark:border-slate-950 fixed bottom-2 right-4"
+          class="bg-white dark:bg-zinc-800 my-4 dark:text-white rounded-lg shadow-lg border-2 border-zinc-200 dark:border-zinc-700 fixed bottom-2 right-4"
         >
           <div v-if="!isPopupHidden">
             <div class="flex items-center mb-4 justify-between">

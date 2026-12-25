@@ -7,7 +7,7 @@
         <page-header heading-text="Dekontu Düzenle" />
       </div>
       <div
-        class="bg-white dark:bg-slate-900 dark:text-white border-2 border-slate-200 dark:border-slate-950 rounded-3xl shadow-lg px-4 py-8"
+        class="bg-white dark:bg-zinc-800 dark:text-white border-2 border-zinc-200 dark:border-zinc-700 rounded-3xl shadow-lg px-4 py-8"
       >
         <UForm
           :schema="schema"

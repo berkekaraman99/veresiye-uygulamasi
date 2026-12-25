@@ -41,10 +41,13 @@
     }
   },
   "devDependencies": {
-    "concurrently": "^10.0.7",
-    "electron": "^45.4.1",
+    "concurrently": "^10.1.0",
+    "electron": "^45.8.2",
     "electron-builder": "^26.18.0",
     "esbuild": "^0.28.2",
     "ts-node": "^10.9.2"
+  },
+  "overrides": {
+    "minimatch": "^11.0.8"
   }
 }

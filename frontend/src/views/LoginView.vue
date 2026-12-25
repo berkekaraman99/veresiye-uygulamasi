@@ -1,21 +1,23 @@
 <template>
   <div class="grid grid-cols-12">
     <div
-      class="col-span-12 sm:col-start-2 sm:col-span-10 md:col-span-8 md:col-start-3 lg:col-start-4 lg:col-span-6"
+      class="col-span-12 sm:col-start-2 sm:col-span-10 md:col-start-2 md:col-span-10 lg:col-start-2 lg:col-span-10"
     >
       <div class="flex items-center justify-center">
         <PageHeader :heading-text="heading" />
       </div>
 
+      <DarkMode class="fixed top-5 right-5" />
+
       <the-loading v-if="auth.isConfigured === null" />
 
       <div
         v-else
-        class="bg-slate-100 border-2 border-slate-200 dark:bg-slate-800 dark:border-slate-700 p-6 rounded-xl"
+        class="bg-white border-2 dark:bg-zinc-800 border-zinc-200 dark:border-zinc-700 p-6 rounded-xl"
       >
         <p
           v-if="isSetup"
-          class="mx-4 mb-4 text-sm text-slate-600 dark:text-slate-300"
+          class="mx-4 mb-4 text-sm text-zinc-600 dark:text-zinc-300"
         >
           İlk kullanım için bir parola belirleyin. Uygulamayı her açtığınızda bu
           parolayı gireceksiniz.
@@ -31,10 +33,12 @@
             <UInput
               class="w-full"
               color="neutral"
+              variant="subtle"
               :ui="{ base: 'h-12 text-lg' }"
               :placeholder="isSetup ? 'Yeni parola' : 'Şifre'"
               v-model="state.password"
               type="password"
+              icon="fluent:key-16-filled"
             />
           </UFormField>
 
@@ -54,6 +58,7 @@
               class="px-4 py-3 font-bold gradient-button"
               color="neutral"
               variant="soft"
+              icon="fluent:arrow-exit-16-filled"
               :disabled="loading"
               type="submit"
               :loading="loading"
@@ -74,6 +79,7 @@ import { computed, onMounted, ref } from "vue";
 import { useAppToast } from "@/composables/useAppToast";
 import { useRouter } from "vue-router";
 import { object, ref as yupRef, string } from "yup";
+import DarkMode from "@/components/shared/DarkModeButton.vue";
 
 const router = useRouter();
 const auth = useAuthStore();
